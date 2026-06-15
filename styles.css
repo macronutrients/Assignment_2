@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+}
+
+body{/*the main information for the entire website by default we will be using times new roman, light blue background color and black text along with the distance from the box to the text padding*/
+    font-family: "Times New Roman", Times, serif;
+    background-color: #b3cae0;
+    color: #222222;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.4;
+}
+
+header{ /*now we are giving the information for the header line where we write the title, with max length, and distance from edge also being 20px and the alignment of the text is center */
+    max-width: 960px;
+    margin:0 auto 20px auto;
+    text-align: center;
+}
+/*the color of the header text is green, and is 5px away from the bottom*/
+h1{
+    color: #37b832;
+    margin-bottom: 5px;
+}
+/*meant for removing the extra spaces around the section title and makes add an expense text blue*/
+h2, 
+h3{
+    color: #1f4e79;
+    margin-top:0;
+}
+/* declares the max width of the main body section, and declares no extra spaces on the top and the bottom */
+main{
+    max-width: 960px;
+    margin: 0 auto;
+}
+/*now were dealing with the card form, and its information such as its background color, the border thickness along with its distance away from the top and bottom, along with left and right*/
+.card{
+    background-color: #ffffff;
+    border: 2px solid #dddddd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group{ /* the amount of space between the forms before the next section starts*/
+    margin-bottom: 15px;
+}
+/*the layout of the filter and sort section info is here, with the gap, and the grid style along with the two equal columns*/
+.controls{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:15px;
+}
+/*this controls the rows aligns the text to center, creates a 15px gap, allows default configuration of gap and flex */
+.overall-total-row{
+    display:flex;
+    align-items: center;
+    gap:15px;
+    flex-wrap: wrap;
+}
+/*the colors of the text in said section also its bold*/
+.converted-total{
+    font-weight: bold;
+    color: #1f7924;
+}
+/* the information regarding the labels their font, along with their display format, and distance from the outside edge 7px*/
+label{
+    display: block;
+    font-weight:bold;
+    margin-bottom: 7px;
+}
+/*tells it it use default*/
+input, select, button{
+    font: inherit;
+}
+/*width 1to 1 scaling padding 10px away from edge, and border 1.3px think,*/
+input, select{
+    width: 100%;
+    padding: 10px;
+    border: 1.3px solid #bbbbbb;
+    border-radius: 5px;
+}
+/*color of the button, along with the background, radius and distance from different locations*/
+button {
+    background-color: #1f7924;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+/*how the button changes when you hover over it with your mouse*/
+button:hover{
+    background-color: #103d12;
+}
+/*if the button was ever disabled it would be grayed out*/
+button:disabled {
+    background-color: #777777;
+    cursor: not-allowed;
+}
+/*the delete button is a classic red color*/
+.delete-button{
+    background-color: #b62319;
+}
+.delete-button:hover{
+    background-color: #4b100b;
+}
+
+.error-message{
+    color: #b62319;
+    font-weight: bold;
+    min-height: 28px;
+}
+
+.empty-message{
+    background-color: #eef4ff;
+    border: 1.5px solid #c7d7f2;
+    border-radius: 7px;
+    padding: 12px;
+}
+/*colors and formatting above*/
+#category-totals{
+    padding-left: 20px;
+}
+
+table{
+    width:100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+
+}
+/*table information and different section of the form background color and spacing along with distance from edges and spaces between the edge of the page along with sizing */
+th, td{
+    border-bottom: 1.5px solid #dddddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th{
+    background-color: #ffffff;
+}
+
+@media (max-width: 650px) {
+    .controls{
+        grid-template-columns: 1fr;
+    }
+}

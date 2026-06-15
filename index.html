@@ -1,0 +1,92 @@
+<!DOCTYPE HTML> <!--make sure to use the modern version of html-->
+<HTML lang="en"><!--this site will be operated in english-->
+    <head> <!-- our header where we put the title, width and scaling, along with our style which will be a whole another file-->
+        <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Expense Tracker</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body> <!--the begining of the form where we include the subsections categories, along with all of the features that we plan on implementing while also being inside of the main. -->
+        <header><h1>Expense Tracker</h1><p>A personal Expense tracker</p></header><!--The main header/title-->
+        <main><section class="card"><h2>Add an Expense</h2> <!--another header prompting you to add an expense(features are below it)-->
+        <form id="expense-form" novalidate><div class ="form-group"><label for="description">Description</label><input type="text" id="description" name="description" placeholder="Example: Entertainment(movies)"></div>
+        <div class = "form-group"> <!--my repeated divisors to give structure to my form that we will be repeatedly using-->
+            <label for ="amount">Amount</label> <!--labels for where to enter cost-->
+            <input type ="number" id="amount" name = "amount" min="0" step="0.01" placeholder="Example: 12.34">
+        </div>
+    <div class="form-group"> <!-- this is the section that has all of the category labeled-->
+        <label for ="category">Category</label>
+        <select id="category" name="category">
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="School">School</option>
+        <option value="Other">Other</option>
+        </select>
+    </div>
+
+<div class="form-group"> <!--date section of the form with its label-->
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date">
+</div>
+<p id="form-error" class="error-message"></p>
+<button type="submit">Add Expense</button> <!--making the buttons usable-->
+</form></section> 
+<section class="card"><h2>Controls</h2>
+<div class="controls">
+    <div class="form-group"> <!-- this section allows for the filtering by category for user experience or my experience lol-->
+        <label for="filter-category">Filter by Category</label>
+        <select id="filter-category">
+            <option value="All">All</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="School">School</option>
+            <option value="Other">Other</option>
+        </select>
+    </div> <!--dividor of course makes it look pretty, but now were going to the how we actually look up items we ahve oldest to newest order for date, and we have the least to most expensive-->
+    <div class="form-group">
+        <label for="sort-option">Sort Expenses</label>
+        <select id="sort-option">
+            <option value="date-desc">Date: Newest First</option>
+            <option value="date-asc">Date: Oldest First</option>
+            <option value="amount-desc">Amount: High to Low</option>
+            <option value="amount-asc">Amount: Low to High</option>
+        </select>
+    </div>
+</div> <!--double dividor for big and small container-->
+</section>
+<section class="card">
+    <h2>Totals</h2> <!--now were in the totals section of the this is where the dollar conversion happens-->
+    <div class="overall-total-row">
+        <p><strong>Overall Total:</strong><span id="overall-total">$0.00</span></p> <!--also where the total of everthing is calculated-->
+        <button type="button" id="convert-button">Convert to EUR</button>
+
+    </div>
+
+    <p id="converted-total" class="converted-total"></p>
+    <p id="conversion-error" class="error-message"></p>
+
+    <p><strong>Expense Count:</strong> <span id="expense-count">0</span></p> <!--the total number of items that we listed-->
+    <h3>Category Totals</h3>
+    <ul id="category-totals"></ul>
+
+</section>
+<section class="card"> <!--the finally with the Current expenses where they are actually listed along with its descroption amount category date all of its information, the hub where we see it-->
+    <h2>Current Expenses</h2>
+    <p id="empty-message" class="empty-message">No expenses to show. Add an exepnse.</p>
+    <table id="expense-table">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="expense-list"></tbody>
+    </table>
+</section>
+</main><script src="script.js"></script>
+    </body>
+</HTML>
